@@ -20,31 +20,31 @@ app.use(cors())
 
 app.get("/", (req, res) => {
     res.send("its dummy api")
-}),
-    app.post('/signup', async (req, res) => {
-        try {
-            const password = req.body.password
-            const saltround = 10;
-            const newpassword = await bcrypt.hash(password, saltround)
-            const data = UserModel({
+});
+app.post('/signup', async (req, res) => {
+    try {
+        const password = req.body.password
+        const saltround = 10;
+        const newpassword = await bcrypt.hash(password, saltround)
+        const data = UserModel({
 
-                name: req.body.name,
-                email: req.body.email,
-                contact: req.body.contact,
-                password: newpassword,
-                role: req.body.role
+            name: req.body.name,
+            email: req.body.email,
+            contact: req.body.contact,
+            password: newpassword,
+            role: req.body.role
 
-            })
-            await data.save()
-            res.send("User signup successfully")
+        })
+        await data.save()
+        res.send("User signup successfully")
 
-        }
+    }
 
-        catch (err) {
-            res.send(err)
-        }
+    catch (err) {
+        res.send(err)
+    }
 
-    })
+})
 
 app.post('/login', async (req, res) => {
 
@@ -62,60 +62,45 @@ app.post('/login', async (req, res) => {
                     massage: "user login successfully",
                     role: finduser.role
                 })
-
-
             }
-
             else {
                 res.send({
                     massage: "password incorrect"
                 })
             }
-
-
-
         }
-
-
         else {
             res.send({
                 massage: "user not found"
             })
         }
-
-
     }
-
     catch (err) {
         res.send(err)
 
     }
-
-
-
-
-}); 
+});
 app.post("/add_medicine", async (req, res) => {
-    try{
+    try {
         const data = new MedicineModel(req.body);
         await data.save();
         res.send("Medicine Added")
     }
-    catch(err){
+    catch (err) {
         res.send(err)
     }
 })
-app.get("/view_medicine", async(req, res)=>{
-     try{
-         const data = await MedicineModel.find()
+app.get("/view_medicine", async (req, res) => {
+    try {
+        const data = await MedicineModel.find()
 
-         res.send(data)
-     }
-     catch (err){
-            res.send(err)
-     }
+        res.send(data)
+    }
+    catch (err) {
+        res.send(err)
+    }
 });
-  app.get("/search_medicine", async (req, res) => {
+app.get("/search_medicine", async (req, res) => {
     try {
         const name = req.query.name;
 
@@ -165,70 +150,69 @@ app.post("/place_order", async (req, res) => {
 
         res.send({
             message: "Order Placed Successfully",
-             medicine_name: data.medicine_name,
+            medicine_name: data.medicine_name,
             quantity: data.quantity,
             total_price: data.total_price,
             order_status: data.order_status,
             order_date: data.order_date
         });
-    } 
+    }
     catch (error) {
-    res.send("Error Placing Order");
-}
+        res.send("Error Placing Order");
+    }
 });
-app.get('/view_order', async(req, res)=>{
-       try{
-            const data = await OrderModel.find();
-            res.send(data)
+app.get('/view_order', async (req, res) => {
+    try {
+        const data = await OrderModel.find();
+        res.send(data)
 
-       }
-       catch(err){
-           res.send(err)
-       }
+    }
+    catch (err) {
+        res.send(err)
+    }
 
-    })
-
-     
+})
 app.post("/add_complain", async (req, res) => {
-    try{
+    try {
         const data = new ComplainModel(req.body);
         await data.save();
         res.send("Complain Added")
     }
-    catch(err){
+    catch (err) {
         res.send(err)
     }
 })
-app.get('/view_complain', async(req,res)=>{
-      try{
+app.get('/view_complain', async (req, res) => {
+    try {
         const data = await ComplainModel.find();
         res.send(data)
-      }
-      catch(err){
+    }
+    catch (err) {
         res.send(err)
-      }
+    }
 })
-app.put("/reply_complain/:id", async(req,res)=>{
-       try{
-              const com_id = req.params.id
-              const data = await ComplainModel.findByIdAndUpdate(com_id, req.body)
-              res.send("reply Complain Successfully")
+app.put("/reply_complain/:id", async (req, res) => {
+    try {
+        const com_id = req.params.id
+        const data = await ComplainModel.findByIdAndUpdate(com_id, req.body)
+        res.send("reply Complain Successfully")
 
-       }
-       catch(err){
+    }
+    catch (err) {
         res.send(err)
-       }
+    }
 
-}); 
-  
-app.put("/view_reply_complain", async(req,res)=>{
-       try{
-             const data = await ComplainModel.find();
-             res.send(data)
+});
 
-       }
-       catch(err){
+app.get("/view_reply_complain/:id", async (req, res) => {
+    try {
+        const com_id = req.params.id
+        const data = await ComplainModel.findByIdAndUpdate(com_id, req.body);
+        res.send(data)
+
+    }
+    catch (err) {
         res.send(err)
-       }
-    });
+    }
+});
 app.listen(8084);
